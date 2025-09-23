@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import ThemeToggle from './ThemeToggle';
 
 interface AuthFormProps {
   onLogin: (email: string) => void;
@@ -87,11 +88,14 @@ const AuthForm = ({ onLogin, onGuestLogin }: AuthFormProps) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="w-full max-w-md">
+        <div className="flex justify-end mb-4">
+          <ThemeToggle />
+        </div>
         <div className="text-center mb-12">
-          <h1 className="text-3xl font-light text-gray-900 mb-2">Tasks</h1>
-          <p className="text-gray-500 text-sm">
+          <h1 className="text-3xl font-light text-foreground mb-2">Tasks</h1>
+          <p className="text-muted-foreground text-sm">
             {isLogin ? 'Sign in to continue' : 'Create your account'}
           </p>
         </div>
@@ -103,7 +107,7 @@ const AuthForm = ({ onLogin, onGuestLogin }: AuthFormProps) => {
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 text-base border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              className="w-full px-4 py-3 text-base border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all bg-background text-foreground"
               required
             />
           </div>
@@ -114,7 +118,7 @@ const AuthForm = ({ onLogin, onGuestLogin }: AuthFormProps) => {
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 text-base border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              className="w-full px-4 py-3 text-base border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all bg-background text-foreground"
               required
             />
           </div>
@@ -122,7 +126,7 @@ const AuthForm = ({ onLogin, onGuestLogin }: AuthFormProps) => {
           <Button
             type="submit"
             disabled={isLoading || !email.trim() || !password.trim()}
-            className="w-full py-3 text-base font-medium text-white bg-gray-900 hover:bg-gray-800 disabled:bg-gray-300 disabled:cursor-not-allowed rounded-lg transition-all duration-200"
+            className="w-full py-3 text-base font-medium bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:cursor-not-allowed rounded-lg transition-all duration-200"
           >
             {isLoading ? 'Please wait...' : (isLogin ? 'Sign In' : 'Sign Up')}
           </Button>
@@ -132,7 +136,7 @@ const AuthForm = ({ onLogin, onGuestLogin }: AuthFormProps) => {
           <Button
             onClick={handleGuestLogin}
             variant="outline"
-            className="w-full py-3 text-base font-medium text-gray-600 bg-white hover:bg-gray-50 border border-gray-200 hover:border-gray-300 rounded-lg transition-all duration-200"
+            className="w-full py-3 text-base font-medium text-foreground bg-background hover:bg-accent border border-border hover:border-border/80 rounded-lg transition-all duration-200"
           >
             Continue as Guest
           </Button>
@@ -141,7 +145,7 @@ const AuthForm = ({ onLogin, onGuestLogin }: AuthFormProps) => {
         <div className="mt-8 text-center">
           <button
             onClick={() => setIsLogin(!isLogin)}
-            className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             {isLogin ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
           </button>
