@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import ThemeToggle from './ThemeToggle';
+import { isTaskNameDuplicate } from '@/lib/taskUtils';
 
 interface Task {
   id: string;
@@ -94,6 +95,16 @@ const TaskList = ({ userEmail, onLogout, isGuest = false }: TaskListProps) => {
 
   const addTask = async () => {
     if (!newTaskText.trim()) return;
+
+    // Check for duplicate task names
+    if (isTaskNameDuplicate(newTaskText.trim(), tasks)) {
+      toast({
+        title: "Tarea duplicada",
+        description: "Ya existe una tarea con este nombre (ignorando mayúsculas y símbolos especiales)",
+        variant: "destructive",
+      });
+      return;
+    }
 
     // BUG: Using Date.now() for ID - rapid clicks get same timestamp!
     const newTask: Task = {
